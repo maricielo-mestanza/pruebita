@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoRuta Lima — Viajes compartidos confiables</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#buscar" class="brand">EcoRuta Lima</a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#buscar" class="active">Buscar</a>
+        <a href="#detalle">Detalle de ruta</a>
+        <a href="#mis-viajes">Mis viajes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="buscar" class="search-card" aria-label="Buscar viajes compartidos">
+      <h1>Encuentra un viaje compartido seguro y puntual</h1>
+      <p>Rutas recurrentes en Lima con usuarios verificados y aporte transparente por asiento.</p>
+
+      <form id="searchForm" class="search-form">
+        <div class="field">
+          <label for="originInput">Origen</label>
+          <input id="originInput" type="text" placeholder="Ej. Chorrillos" />
+        </div>
+        <div class="field">
+          <label for="destInput">Destino</label>
+          <input id="destInput" type="text" placeholder="Ej. Miraflores" />
+        </div>
+        <div class="field">
+          <label for="timeFilter">Franja horaria</label>
+          <select id="timeFilter">
+            <option value="all">Todos los horarios</option>
+            <option value="manana">Mañana (06:30 - 09:00)</option>
+            <option value="tarde">Tarde/Noche (17:30 - 21:00)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar rutas</button>
+      </form>
+    </section>
+
+    <div class="content-grid">
+      <section aria-label="Rutas disponibles">
+        <div class="section-title">
+          <span>Rutas disponibles</span>
+          <span id="resultsCount" class="results-count"></span>
+        </div>
+        <div id="tripList" class="trip-list"></div>
+      </section>
+
+      <aside class="side-panel">
+        <section id="detalle" class="panel-box" aria-label="Detalle del viaje">
+          <h2 class="section-title">Detalle de ruta</h2>
+          <div id="detailContent" class="detail-empty">
+            Selecciona una ruta para revisar la verificación del conductor, punto de recojo y solicitar un asiento.
+          </div>
+        </section>
+
+        <section id="mis-viajes" class="panel-box" aria-label="Mis viajes reservados">
+          <h2 class="section-title">Mis viajes</h2>
+          <div id="bookingsList">
+            <p class="detail-empty">Aún no has solicitado ningún asiento.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button type="button" class="active" onclick="focusSection('buscar', this)">Buscar</button>
+    <button type="button" onclick="focusSection('detalle', this)">Detalle</button>
+    <button type="button" onclick="focusSection('mis-viajes', this)">Mis viajes</button>
+    <button type="button" onclick="showProfileInfo(this)">Perfil</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
